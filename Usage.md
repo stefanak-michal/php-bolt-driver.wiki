@@ -44,7 +44,7 @@ $rows = $bolt->pull();
 | reset | Send message to reset connection | public | | bool |
 | error | Internal method to whether invoke Exception or call errorHandler | public static | string $msg, string $code = '' | |
 | $errorHandler | Custom error handler instead of throwing Exceptions | public static | callable (string message, string code) | |
-| $debug | Print debug info | public static | bool | |
+| $debug | Print binary communication (as hex) | public static | bool | |
 
 _Because methods are specified by bolt protocol specification, more informations about methods and parameters can be found at [bolt protocol documentation](https://7687.org/bolt/bolt-protocol-message-specification-4.html)._
 
