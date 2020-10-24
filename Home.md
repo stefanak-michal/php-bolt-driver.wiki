@@ -6,6 +6,6 @@ Content
 - [[Requirements]]
 - [[Installation]]
 - Usage
-- Errors
+- [[Errors]]
 - Debugging
 - Speed comparison
