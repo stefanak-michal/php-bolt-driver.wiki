@@ -31,17 +31,20 @@ $rows = $bolt->pull();
 | getProtocolVersion | Get used protocol version after successful connection | public | | float |
 | setPackStreamVersion | Set PackStream version | public | int $version = 1 | Bolt |
 | setScheme | Set connection scheme | public | string $scheme = 'basic' | Bolt |
+| | | | | |
 | hello | Connect to database | public | string $name<br/>string $user<br/>string $password<br/>array $routing = null | bool |
-| init | @see hello | | | |
 | run | Execute query | public | string $statement<br/>array $parameters = []<br/>array $extra = [] | array\|bool |
 | pull | Fetch result from executed query | public | int $n = -1<br/>int $qid = -1 | array\|bool |
-| pullAll | @see pull | | | |
 | discard | Discard result waiting for pull | public | int $n = -1<br/>int $qid = -1 | bool |
-| discardAll | @see discard | | | |
 | begin | Start transaction | public | array $extra = [] | bool |
 | commit | Commit transaction | public | | bool |
 | rollback | Rollback transaction | public | | bool |
 | reset | Send message to reset connection | public | | bool |
+| | | | | |
+| init | @see hello | | | |
+| pullAll | @see pull | | | |
+| discardAll | @see discard | | | |
+| | | | | |
 | error | Internal method to whether invoke Exception or call errorHandler | public static | string $msg, string $code = '' | |
 | $errorHandler | Custom error handler instead of throwing Exceptions | public static | callable (string message, string code) | |
 | $debug | Print binary communication (as hex) | public static | bool | |
