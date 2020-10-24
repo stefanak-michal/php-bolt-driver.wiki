@@ -7,7 +7,6 @@ Content
 - [[Installation]]
 - [[Usage]]
 - [[Errors]]
-- Debugging
 - [[Speed comparison]]
 
 <br/>
