@@ -9,3 +9,7 @@ Content
 - [[Errors]]
 - Debugging
 - [[Speed comparison]]
+
+<br/>
+
+For further informations you can check [good first issues](https://github.com/stefanak-michal/Bolt/issues?q=is%3Aissue+label%3A"good+first+issue").
