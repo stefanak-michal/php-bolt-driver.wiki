@@ -2,7 +2,7 @@
 
 This library is created as wrapper for bolt protocol, that means the methods are created exactly as protocol methods. Bolt protocol starts with methods handshake, version request and initialization. All this is executed with method `init`.
 
-Query execution and fetching response is splitted to two methods. First method `run` is for sending queries. Output is meta informations. Second method `pull` is for fetching response from last executed query on database. Response from database always contains n+1 rows because last entry is meta informations. 
+Query execution and fetching response is splitted to two methods. First method `run` is for sending queries. Output is meta informations. Second method `pull` is for fetching response from last executed query on database. Response from database **always contains n+1 rows** because last entry is meta informations. 
 
 Awaiting response from last executed query can be discarded with method `discard`.
 
@@ -10,15 +10,16 @@ Awaiting response from last executed query can be discarded with method `discard
 
 ```php
 <?php
-//Create new Bolt instance
+// Create new Bolt instance
 $bolt = new \Bolt\Bolt();
-//Set Bolt protocol version if needed
+// Set Bolt protocol version if needed
 $bolt->setProtocolVersions(4.1);
-//Connect to database
+// Connect to database
 $bolt->init('MyClient/1.0', 'username', 'password');
-//Execute query
-$bolt->run('RETURN 1 AS num, 2 AS cnt');
-//Pull records from last query
+
+// Execute query
+$res = $bolt->run('RETURN 1 AS num, 2 AS cnt');
+// Pull records from last query
 $rows = $bolt->pull();
 ```
 
