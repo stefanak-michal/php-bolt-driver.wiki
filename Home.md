@@ -8,4 +8,4 @@ Content
 - [[Usage]]
 - [[Errors]]
 - Debugging
-- Speed comparison
+- [[Speed comparison]]
