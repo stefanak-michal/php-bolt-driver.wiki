@@ -23,6 +23,10 @@ $res = $bolt->run('RETURN 1 AS num, 2 AS cnt');
 $rows = $bolt->pull();
 ```
 
+### Timeout
+
+Instantiation Bolt class has `$timeout` argument. This timeout is for established socket connection. To set up timeout for establishing socket connection itself you have to set ini directive `default_socket_timeout`.
+
 ### Available methods
 
 | Method / Property | Description | Type | Parameters | Return |
