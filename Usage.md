@@ -38,10 +38,10 @@ Instantiation Bolt class has `$timeout` argument. This timeout is for establishe
 | setScheme | Set connection scheme | public | string $scheme = 'basic' | Bolt |
 | | | | | |
 | hello | Connect to database | public | string $name<br/>string $user<br/>string $password<br/>array $routing = null | bool |
-| run | Execute query | public | string $statement<br/>array $parameters = []<br/>array $extra = [] | array\|bool |
+| run | Execute query | public | string $statement<br/>array $parameters = []<br/>array [$extra](#user-content-run--begin-methods-extra-argument) = [] | array\|bool |
 | pull | Fetch result from executed query | public | int $n = -1<br/>int $qid = -1 | array\|bool |
 | discard | Discard result waiting for pull | public | int $n = -1<br/>int $qid = -1 | bool |
-| begin | Start transaction | public | array $extra = [] | bool |
+| begin | Start transaction | public | array [$extra](#user-content-run--begin-methods-extra-argument) = [] | bool |
 | commit | Commit transaction | public | | bool |
 | rollback | Rollback transaction | public | | bool |
 | reset | Send message to reset connection | public | | bool |
@@ -55,6 +55,18 @@ Instantiation Bolt class has `$timeout` argument. This timeout is for establishe
 | $debug | Print binary communication (as hex) | public static | bool | |
 
 _Because methods are specified by bolt protocol specification, more informations about methods and parameters can be found at [bolt protocol documentation](https://7687.org/bolt/bolt-protocol-message-specification-4.html)._
+
+### RUN & BEGIN methods $extra argument
+
+This argument can contain any of key-value from table below. This $extra argument was extended during Neo4j development period which means, not all are supported on older versions. Table is updated by latest version.
+
+| Key | Type | Description |
+| --- | --- | --- |
+| bookmarks | array | is a list of strings containg some kind of bookmark identification e.g [“neo4j-bookmark-transaction:1”, “neo4j-bookmark-transaction:2”] |
+| tx_timeout | integer | is an integer in that specifies a transaction timeout in ms. |
+| tx_metadata | array | is a dictionary that can contain some metadata information, mainly used for logging. |
+| mode | string | specifies what kind of server the RUN message is targeting. For write access use "w" and for read access use "r". Defaults to write access if no mode is sent. |
+| db | string | specifies the database name for multi-database to select where the transaction takes place. If no db is sent or empty string it implies that it is the default database. |
 
 ### Autoload
 
