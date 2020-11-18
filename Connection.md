@@ -1,0 +1,40 @@
+Bolt class constructor accepts connection argument. This argument has to be instance of class which implements IConnection interface. Currently exists two predefined classes **Socket** and **StreamSocket**.
+
+_There is no exact analysis which one is better (or faster). First was created **Socket** and after requirement to accept TLS I've made **StreamSocket**._
+
+### Constructor
+
+IConnection interface contains constructor with following arguments:
+
+| Type | Variable | Default |
+| --- | --- | --- |
+| string | $ip | 127.0.0.1 |
+| int | $port | 7687 |
+| int | $timeout | 15 |
+
+### \Bolt\connection\Socket
+
+This class use php extension sockets. More informations here: [https://www.php.net/manual/en/book.sockets.php](https://www.php.net/manual/en/book.sockets.php)
+
+### \Bolt\connection\StreamSocket
+
+This class use php stream functions. Which is a part of php and there is no extensions needed. More informations here: [https://www.php.net/manual/en/ref.stream.php](https://www.php.net/manual/en/ref.stream.php)
+
+StreamSocket besides of implemented methods from interface has method to configure SSL. This method accept array by php specification available here: [https://www.php.net/manual/en/context.ssl.php](https://www.php.net/manual/en/context.ssl.php).
+
+Example:
+
+```php
+$conn = new \Bolt\connection\StreamSocket();
+// https://www.php.net/manual/en/context.ssl.php
+$conn->setSslContextOptions([
+    'local_cert'=> 'd:\www\bolt\cert\public_cert.pem',
+    'local_pk' => 'd:\www\bolt\cert\private_key.pem',
+    'passphrase' => 'password',
+]);
+$bolt = new \Bolt\Bolt($conn);
+```
+
+### Info
+
+Also you can create your own connection class implementing IConnection interface.
