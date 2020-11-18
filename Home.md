@@ -6,6 +6,8 @@ Content
 - [[Requirements]]
 - [[Installation]]
 - [[Usage]]
+- [[Connection]]
+- [[Methods-RUN-BEGIN-$extra-argument]]
 - [[Errors]]
 - [[Speed comparison]]
 
