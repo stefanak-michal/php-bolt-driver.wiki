@@ -35,6 +35,11 @@ $conn->setSslContextOptions([
 $bolt = new \Bolt\Bolt($conn);
 ```
 
+### Timeout
+
+Connection class constructor contains `$timeout` argument. This timeout is for established socket connection. To set up timeout for establishing socket connection itself you have to set ini directive `default_socket_timeout`.
+
+
 ### Info
 
 Also you can create your own connection class implementing IConnection interface.
