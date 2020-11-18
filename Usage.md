@@ -31,7 +31,7 @@ Instantiation Bolt class has `$timeout` argument. This timeout is for establishe
 
 | Method / Property | Description | Type | Parameters | Return |
 | ------------- | -------------------------------------------------- | ------ | -------------------------------------------------- | -------------- |
-| __construct | Bolt constructor | public | [IConnection $connection](wiki/Connection) | Bolt |
+| __construct | Bolt constructor | public | [IConnection $connection](Connection) | Bolt |
 | setProtocolVersions | Set allowed protocol versions for connection | public | int\|float\|string ...$v | Bolt |
 | getProtocolVersion | Get used protocol version after successful connection | public | | float |
 | setPackStreamVersion | Set PackStream version | public | int $version = 1 | Bolt |
