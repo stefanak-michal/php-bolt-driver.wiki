@@ -11,7 +11,7 @@ Awaiting response from last executed query can be discarded with method `discard
 ```php
 <?php
 // Create new Bolt instance
-$bolt = new \Bolt\Bolt();
+$bolt = new \Bolt\Bolt(new \Bolt\connection\Socket());
 // Set Bolt protocol version if needed
 $bolt->setProtocolVersions(4.1);
 // Connect to database
@@ -31,7 +31,7 @@ Instantiation Bolt class has `$timeout` argument. This timeout is for establishe
 
 | Method / Property | Description | Type | Parameters | Return |
 | ------------- | -------------------------------------------------- | ------ | -------------------------------------------------- | -------------- |
-| __construct | Bolt constructor | public | string $ip = '127.0.0.1'<br/>int $port = 7687<br/>int $timeout = 15 | Bolt |
+| __construct | Bolt constructor | public | [IConnection $connection](wiki/Connection) | Bolt |
 | setProtocolVersions | Set allowed protocol versions for connection | public | int\|float\|string ...$v | Bolt |
 | getProtocolVersion | Get used protocol version after successful connection | public | | float |
 | setPackStreamVersion | Set PackStream version | public | int $version = 1 | Bolt |
