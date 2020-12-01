@@ -11,7 +11,7 @@ Awaiting response from last executed query can be discarded with method `discard
 ```php
 <?php
 // Create new Bolt instance
-$bolt = new \Bolt\Bolt(new \Bolt\connection\Socket());
+$bolt = new \Bolt\Bolt(new \Bolt\connection\StreamSocket());
 // Set Bolt protocol version if needed
 $bolt->setProtocolVersions(4.1);
 // Connect to database
