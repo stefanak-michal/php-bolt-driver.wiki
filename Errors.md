@@ -1,7 +1,17 @@
-Throwing exceptions is default behaviour. 
+Throwing exceptions is default behaviour. Library has few own different types of Exceptions.
 
-You can assign own callable error handler to ```\Bolt\Bolt::$errorHandler```. It's called on error instead of throwing exception and therefore methods (init, run, pullAll, ...) will return false.
+### ConnectException
 
-Custom error handler is invoked with two arguments:
-- message (string)
-- code (string) - Neo4j query error code
+Any problem with socket connection.
+
+### MessageException
+
+Any problem with sending or receiving bolt messages over connection.
+
+### PackException
+
+Any problem with packing data to be sended as message over connection.
+
+### UnpackException
+
+Any problem with unpacking data received as message over connection.
