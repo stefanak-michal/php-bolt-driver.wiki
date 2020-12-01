@@ -2,12 +2,14 @@
 
 Bolt library is created as low level wrapper for TCP socket connection based on official [documentation](https://7687.org/) Neo4j. 
 
-Content
+Content:
+
+- [[Version support]]
 - [[Requirements]]
 - [[Installation]]
 - [[Usage]]
 - [[Connection]]
-- [[Methods-RUN-BEGIN-$extra-argument]]
+- [[Methods RUN BEGIN $extra argument]]
 - [[Errors]]
 - [[Speed comparison]]
 
