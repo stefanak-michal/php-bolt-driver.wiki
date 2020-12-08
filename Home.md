@@ -11,7 +11,6 @@ Content:
 - [[Connection]]
 - [[Methods RUN BEGIN $extra argument]]
 - [[Errors]]
-- [[Speed comparison]]
 
 <br/>
 
