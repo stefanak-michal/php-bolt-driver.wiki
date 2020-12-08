@@ -22,7 +22,7 @@ This class use php stream functions. Which is a part of php and there is no exte
 
 StreamSocket besides of implemented methods from interface has method to configure SSL. This method accept array by php specification available here: [https://www.php.net/manual/en/context.ssl.php](https://www.php.net/manual/en/context.ssl.php).
 
-Example:
+Example (_tested on localhost database with self-signed certificate_):
 
 ```php
 $conn = new \Bolt\connection\StreamSocket();
@@ -31,13 +31,18 @@ $conn->setSslContextOptions([
     'local_cert'=> 'd:\www\bolt\cert\public_cert.pem',
     'local_pk' => 'd:\www\bolt\cert\private_key.pem',
     'passphrase' => 'password',
+    'allow_self_signed' => true,
+    'verify_peer' => false,
+    'verify_peer_name' => false
 ]);
 $bolt = new \Bolt\Bolt($conn);
 ```
 
 ### Timeout
 
-Connection class constructor contains `$timeout` argument. This timeout is for established socket connection. To set up timeout for establishing socket connection itself you have to set ini directive `default_socket_timeout`.
+Connection class constructor contains `$timeout` argument. This timeout is for established socket connection. To set up timeout for establishing socket connection itself you have to set ini directive `default_socket_timeout`. 
+
+_Setting up ini directive isn't part of connection class because function `ini_set` can be disabled on production environments for security reasons._
 
 
 ### Info
