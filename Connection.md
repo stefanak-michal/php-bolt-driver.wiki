@@ -21,8 +21,20 @@ This class use php extension sockets. More informations here: [https://www.php.n
 This class use php stream functions. Which is a part of php and there is no extensions needed. More informations here: [https://www.php.net/manual/en/ref.stream.php](https://www.php.net/manual/en/ref.stream.php)
 
 StreamSocket besides of implemented methods from interface has method to configure SSL. This method accept array by php specification available here: [https://www.php.net/manual/en/context.ssl.php](https://www.php.net/manual/en/context.ssl.php).
+If you want to use it, you have to enable openssl php extension.
 
-Example (_tested on localhost database with self-signed certificate_):
+To connect with **Neo4j Aura**:
+
+```php
+$conn = new \Bolt\connection\StreamSocket('helloworld.databases.neo4j.io); //without neo4j+s protocol
+// https://www.php.net/manual/en/context.ssl.php
+$conn->setSslContextOptions([
+    'verify_peer' => true
+]);
+$bolt = new \Bolt\Bolt($conn);
+```
+
+Example on localhost database with self-signed certificate:
 
 ```php
 $conn = new \Bolt\connection\StreamSocket();
