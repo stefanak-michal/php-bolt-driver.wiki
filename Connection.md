@@ -27,7 +27,7 @@ To connect with **Neo4j Aura**:
 
 ```php
 //url without neo4j+s protocol
-$conn = new \Bolt\connection\StreamSocket('helloworld.databases.neo4j.io);
+$conn = new \Bolt\connection\StreamSocket('helloworld.databases.neo4j.io');
 // https://www.php.net/manual/en/context.ssl.php
 $conn->setSslContextOptions([
     'verify_peer' => true
