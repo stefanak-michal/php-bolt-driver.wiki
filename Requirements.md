@@ -3,8 +3,9 @@
 
 ### PHP Extensions
 
-- sockets https://www.php.net/manual/en/book.sockets.php
 - mbstring https://www.php.net/manual/en/book.mbstring.php
+- sockets https://www.php.net/manual/en/book.sockets.php (optional)
+- openssl https://www.php.net/manual/en/book.openssl.php (optional)
 
 ### Development
 
