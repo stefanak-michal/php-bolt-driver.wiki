@@ -26,7 +26,8 @@ If you want to use it, you have to enable openssl php extension.
 To connect with **Neo4j Aura**:
 
 ```php
-$conn = new \Bolt\connection\StreamSocket('helloworld.databases.neo4j.io); //without neo4j+s protocol
+//url without neo4j+s protocol
+$conn = new \Bolt\connection\StreamSocket('helloworld.databases.neo4j.io);
 // https://www.php.net/manual/en/context.ssl.php
 $conn->setSslContextOptions([
     'verify_peer' => true
