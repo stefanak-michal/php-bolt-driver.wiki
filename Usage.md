@@ -33,7 +33,7 @@ $rows = $bolt->pull();
 | setPackStreamVersion | Set PackStream version | public | int $version = 1 | Bolt |
 | setScheme | Set connection scheme | public | string $scheme = 'basic' | Bolt |
 | | | | | |
-| hello | Connect to database | public | string $name<br/>string $user<br/>string $password<br/>array $routing = null | bool |
+| hello | Connect to database | public | string $name<br/>string $user<br/>string $password<br/>array $routing = null<br/>array &$metadata = [] | bool |
 | run | Execute query | public | string $statement<br/>array $parameters = []<br/>array [$extra](Methods-RUN-BEGIN-$extra-argument) = [] | array\|bool |
 | pull | Fetch result from executed query | public | int $n = -1<br/>int $qid = -1 | array\|bool |
 | discard | Discard result waiting for pull | public | int $n = -1<br/>int $qid = -1 | bool |
