@@ -6,6 +6,6 @@ Run the following command to install the latest applicable version of the packag
 
 # Manual
 
-1. Download [latest release](https://github.com/stefanak-michal/Bolt/releases/latest) or [master](https://github.com/neo4j-php/Bolt)
+1. Download [latest release](https://github.com/neo4j-php/Bolt/releases/latest) or [master](https://github.com/neo4j-php/Bolt)
 2. Unpack
 3. Copy content of ```src``` directory to your project
