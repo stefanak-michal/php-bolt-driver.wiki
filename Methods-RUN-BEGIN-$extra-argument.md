@@ -7,3 +7,5 @@ Methods **RUN** and **BEGIN** described in [[Usage]] accepts argument `$extra`. 
 | tx_metadata | array | is a dictionary that can contain some metadata information, mainly used for logging. |
 | mode | string | specifies what kind of server the RUN message is targeting. For write access use "w" and for read access use "r". Defaults to write access if no mode is sent. |
 | db | string | specifies the database name for multi-database to select where the transaction takes place. If no db is sent or empty string it implies that it is the default database. |
+
+_You can read more about extra parameter on https://7687.org/ because it depends on version._
