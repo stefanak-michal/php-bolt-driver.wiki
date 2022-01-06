@@ -36,10 +36,10 @@ $rows = $protocol->pull();
 | build | Create protocol instance. Method creates connection, executes handshake and do a version request. | public | | AProtocol |
 | $debug | Print binary communication (as hex) | public static | bool | |
 | **Protocol class** | | | | |
-| hello | Connect to database (you can use helper to provide required extra argument) | public | array [$extra](Message-arguments) | array |
-| run | Execute query | public | string $statement<br/>array $parameters = []<br/>array [$extra](Message-arguments) = [] | array |
-| pull | Fetch result from executed query | public | array [$extra](Message-arguments) = [] | array |
-| discard | Discard result waiting for pull | public | array [$extra](Message-arguments) = [] | array |
+| hello | Connect to database (you can use helper to provide required extra argument) | public | array [$extra](Extra-argument) | array |
+| run | Execute query | public | string $statement<br/>array $parameters = []<br/>array [$extra](Extra-argument) = [] | array |
+| pull | Fetch result from executed query | public | array [$extra](Extra-argument) = [] | array |
+| discard | Discard result waiting for pull | public | array [$extra](Extra-argument) = [] | array |
 | begin | Start transaction | public | array [$extra](Message-arguments) = [] | array |
 | commit | Commit transaction | public | | array |
 | rollback | Rollback transaction | public | | array |
