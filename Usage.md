@@ -50,7 +50,7 @@ $rows = $protocol->pull();
 
 _Some of the methods returns empty array on success because there is no metadata response which can change in future. If method isn't successful it throws exception._
 
-_Method arguments can vary by bolt version. More informations about methods and parameters can be found at https://7687.org/ ._
+_Method arguments can vary by bolt version. More informations about methods and their parameters can be found at https://7687.org/ ._
 
 ### Autoload
 
