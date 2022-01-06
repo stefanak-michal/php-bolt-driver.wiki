@@ -7,12 +7,11 @@ This library is created as wrapper for bolt protocol, that means the methods are
 ```php
 <?php
 // Create new Bolt instance
-$bolt = new \Bolt\Bolt(new \Bolt\connection\StreamSocket());
+$bolt = new \Bolt\Bolt( new \Bolt\connection\StreamSocket() );
 // Build and get protocol instance
 $protocol = $bolt->build();
 // Login to database
 $protocol->hello( \Bolt\helpers\Auth::basic('neo4j', 'neo4j') );
-
 // Execute query
 $stats = $protocol->run('RETURN 1 AS num, 2 AS cnt');
 // Pull records from last query
