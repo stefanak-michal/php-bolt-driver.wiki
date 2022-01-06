@@ -9,7 +9,7 @@ Content:
 - [[Installation]]
 - [[Usage]]
 - [[Connection]]
-- [[Methods RUN BEGIN $extra argument]]
+- [[Message arguments]]
 - [[Errors]]
 
 <br/>
