@@ -1,6 +1,8 @@
 ### Description
 
-This library is created as wrapper for bolt protocol, that means the methods are created exactly as protocol methods. Bolt protocol starts with methods handshake, version request and initialization. All this is executed with method `init`.
+This library is created as wrapper for bolt protocol, that means the methods are created exactly as protocol methods (messages). Bolt protocol starts with handshake, version request and initialization. 
+
+Main Bolt class serves as Factory design patters and it returns instance of protocol class by used bolt version.
 
 Query execution and fetching response is splitted to two methods. First method `run` is for sending queries. Output is meta informations. Second method `pull` is for fetching response from last executed query on database. Response from database **always contains n+1 rows** because last entry is meta informations. 
 
@@ -12,43 +14,45 @@ Awaiting response from last executed query can be discarded with method `discard
 <?php
 // Create new Bolt instance
 $bolt = new \Bolt\Bolt(new \Bolt\connection\StreamSocket());
-// Set Bolt protocol version if needed
-$bolt->setProtocolVersions(4.1);
-// Connect to database
-$bolt->init('MyClient/1.0', 'username', 'password');
+// Build and get protocol instance
+$protocol = $bolt->build();
+// Login to database
+$protocol->hello( \Bolt\helpers\Auth::basic('neo4j', 'neo4j') );
 
 // Execute query
-$res = $bolt->run('RETURN 1 AS num, 2 AS cnt');
+$stats = $protocol->run('RETURN 1 AS num, 2 AS cnt');
 // Pull records from last query
-$rows = $bolt->pull();
+$rows = $protocol->pull();
 ```
 
 ### Available methods
 
 | Method / Property | Description | Type | Parameters | Return |
 | ------------- | -------------------------------------------------- | ------ | -------------------------------------------------- | -------------- |
+| **Bolt class** | | | | |
 | __construct | Bolt constructor | public | [IConnection $connection](Connection) | Bolt |
 | setProtocolVersions | Set allowed protocol versions for connection | public | int\|float\|string ...$v | Bolt |
-| getProtocolVersion | Get used protocol version after successful connection | public | | float |
 | setPackStreamVersion | Set PackStream version | public | int $version = 1 | Bolt |
-| setScheme | Set connection scheme | public | string $scheme = 'basic' | Bolt |
-| | | | | |
-| hello | Connect to database | public | string $name<br/>string $user<br/>string $password<br/>array $routing = null<br/>array &$metadata = [] | bool |
-| run | Execute query | public | string $statement<br/>array $parameters = []<br/>array [$extra](Methods-RUN-BEGIN-$extra-argument) = [] | array\|bool |
-| pull | Fetch result from executed query | public | int $n = -1<br/>int $qid = -1 | array\|bool |
-| discard | Discard result waiting for pull | public | int $n = -1<br/>int $qid = -1 | bool |
-| begin | Start transaction | public | array [$extra](Methods-RUN-BEGIN-$extra-argument) = [] | bool |
-| commit | Commit transaction | public | | bool |
-| rollback | Rollback transaction | public | | bool |
-| reset | Send message to reset connection | public | | bool |
+| build | Create protocol instance. Method creates connection, executes handshake and do a version request. | public | | AProtocol |
+| $debug | Print binary communication (as hex) | public static | bool | |
+| **Protocol class** | | | | |
+| hello | Connect to database (you can use helper to provide required extra argument) | public | array [$extra](Message-arguments) | array |
+| run | Execute query | public | string $statement<br/>array $parameters = []<br/>array [$extra](Message-arguments) = [] | array |
+| pull | Fetch result from executed query | public | array [$extra](Message-arguments) = [] | array |
+| discard | Discard result waiting for pull | public | array [$extra](Message-arguments) = [] | array |
+| begin | Start transaction | public | array [$extra](Message-arguments) = [] | array |
+| commit | Commit transaction | public | | array |
+| rollback | Rollback transaction | public | | array |
+| reset | Send message to reset connection | public | | array |
+| getVersion | Get used version | public | | string |
 | | | | | |
 | init | @see hello | | | |
 | pullAll | @see pull | | | |
 | discardAll | @see discard | | | |
-| | | | | |
-| $debug | Print binary communication (as hex) | public static | bool | |
 
-_Because methods are specified by bolt protocol specification, more informations about methods and parameters can be found at [bolt protocol documentation](https://7687.org/bolt/bolt-protocol-message-specification-4.html)._
+_Some of the methods returns empty array on success because there is no metadata response. If method isn't successful it throws exception._
+
+_Because methods are specified by bolt protocol specification, more informations about methods and parameters can be found at [bolt protocol documentation](https://7687.org/)._
 
 ### Autoload
 
