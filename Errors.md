@@ -15,3 +15,7 @@ Any problem with packing data to be sended as message over connection.
 ### UnpackException
 
 Any problem with unpacking data received as message over connection.
+
+### IgnoredException
+
+When server response with IGNORED message, this exception is thrown.
