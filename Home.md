@@ -9,7 +9,7 @@ Content:
 - [[Installation]]
 - [[Usage]]
 - [[Connection]]
-- [[Message arguments]]
+- [[Extra argument]]
 - [[Errors]]
 
 <br/>
