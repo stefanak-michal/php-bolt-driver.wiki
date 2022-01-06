@@ -27,20 +27,25 @@ $rows = $protocol->pull();
 
 ### Available methods
 
+**Bolt class**
+
 | Method / Property | Description | Type | Parameters | Return |
 | ------------- | -------------------------------------------------- | ------ | -------------------------------------------------- | -------------- |
-| **Bolt class** | | | | |
 | __construct | Bolt constructor | public | [IConnection $connection](Connection) | Bolt |
 | setProtocolVersions | Set allowed protocol versions for connection | public | int\|float\|string ...$v | Bolt |
 | setPackStreamVersion | Set PackStream version | public | int $version = 1 | Bolt |
 | build | Create protocol instance. Method creates connection, executes handshake and do a version request. | public | | AProtocol |
 | $debug | Print binary communication (as hex) | public static | bool | |
-| **Protocol class** | | | | |
+
+**Protocol class**
+
+| Method / Property | Description | Type | Parameters | Return |
+| ------------- | -------------------------------------------------- | ------ | -------------------------------------------------- | -------------- |
 | hello | Connect to database (you can use helper to provide required extra argument) | public | array [$extra](Extra-argument) | array |
 | run | Execute query | public | string $statement<br/>array $parameters = []<br/>array [$extra](Extra-argument) = [] | array |
 | pull | Fetch result from executed query | public | array [$extra](Extra-argument) = [] | array |
 | discard | Discard result waiting for pull | public | array [$extra](Extra-argument) = [] | array |
-| begin | Start transaction | public | array [$extra](Message-arguments) = [] | array |
+| begin | Start transaction | public | array [$extra](Extra-argument) = [] | array |
 | commit | Commit transaction | public | | array |
 | rollback | Rollback transaction | public | | array |
 | reset | Send message to reset connection | public | | array |
