@@ -1,12 +1,6 @@
 ### Description
 
-This library is created as wrapper for bolt protocol, that means the methods are created exactly as protocol methods (messages). Bolt protocol starts with handshake, version request and initialization. 
-
-Main Bolt class serves as Factory design patters and it returns instance of protocol class by used bolt version.
-
-Query execution and fetching response is splitted to two methods. First method `run` is for sending queries. Output is meta informations. Second method `pull` is for fetching response from last executed query on database. Response from database **always contains n+1 rows** because last entry is meta informations. 
-
-Awaiting response from last executed query can be discarded with method `discard`.
+This library is created as wrapper for bolt protocol, that means the methods are created exactly as protocol methods (messages). Main Bolt class serves as Factory design patters and it returns instance of protocol class by used bolt version. Query execution and fetching response is splitted into two methods. First method `run` is for sending queries. Second method `pull` is for fetching response from last executed query on database.
 
 ### Base code example
 
@@ -42,8 +36,8 @@ $rows = $protocol->pull();
 | Method / Property | Description | Type | Parameters | Return |
 | ------------- | -------------------------------------------------- | ------ | -------------------------------------------------- | -------------- |
 | hello | Connect to database (you can use helper to provide required extra argument) | public | array [$extra](Extra-argument) | array |
-| run | Execute query | public | string $statement<br/>array $parameters = []<br/>array [$extra](Extra-argument) = [] | array |
-| pull | Fetch result from executed query | public | array [$extra](Extra-argument) = [] | array |
+| run | Execute query. Response from database are meta informations. | public | string $statement<br/>array $parameters = []<br/>array [$extra](Extra-argument) = [] | array |
+| pull | Fetch result from executed query. Response from database **always contains n+1 rows** because last entry are meta informations. | public | array [$extra](Extra-argument) = [] | array |
 | discard | Discard result waiting for pull | public | array [$extra](Extra-argument) = [] | array |
 | begin | Start transaction | public | array [$extra](Extra-argument) = [] | array |
 | commit | Commit transaction | public | | array |
