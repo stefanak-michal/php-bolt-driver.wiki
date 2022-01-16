@@ -2,16 +2,20 @@
 
 This library is created as wrapper for bolt protocol, that means the methods are created exactly as protocol methods (messages). Main Bolt class serves as Factory design patters and it returns instance of protocol class by used bolt version. Query execution and fetching response is splitted into two methods. First method `run` is for sending queries. Second method `pull` is for fetching response from last executed query on database.
 
+### Autoload
+
+Directory `src` contains autoload file which accept only Bolt library namespaces. Main Bolt namespace points to this directory. If you have installed this project with composer, you have to load `vendor/autoload.php`.
+
 ### Base code example
 
 ```php
 <?php
 // Create new Bolt instance
-$bolt = new \Bolt\Bolt( new \Bolt\connection\StreamSocket() );
+$bolt = new \Bolt\Bolt(new \Bolt\connection\StreamSocket());
 // Build and get protocol instance
 $protocol = $bolt->build();
 // Login to database
-$protocol->hello( \Bolt\helpers\Auth::basic('neo4j', 'neo4j') );
+$protocol->hello(\Bolt\helpers\Auth::basic('neo4j', 'neo4j'));
 // Execute query
 $stats = $protocol->run('RETURN 1 AS num, 2 AS cnt');
 // Pull records from last query
@@ -51,10 +55,6 @@ $rows = $protocol->pull();
 _Some of the methods returns empty array on success because there is no metadata response which can change in future. If method isn't successful it throws exception._
 
 _Method arguments can vary by bolt version. More informations about methods and their parameters can be found at https://7687.org/ ._
-
-### Autoload
-
-Directory `src` contains autoload file which accept only Bolt library namespaces. Main Bolt namespace points to this directory. If you have installed this project with composer, you have to load `vendor/autoload.php`.
 
 ### Implementation example
 
