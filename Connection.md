@@ -1,6 +1,6 @@
 Bolt class constructor accepts connection argument. This argument has to be instance of class which implements IConnection interface. Currently exists two predefined classes **Socket** and **StreamSocket**.
 
-_There is no exact analysis which one is better (or faster). First was created **Socket** and after requirement to accept TLS I've made **StreamSocket**._
+_We provide two connection classes. **Socket** was created first and it has better memory usage. **StreamSocket** was made because of need to accept TLS._
 
 ### Constructor
 
