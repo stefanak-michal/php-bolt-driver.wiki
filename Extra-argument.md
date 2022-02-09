@@ -1,3 +1,3 @@
 Many methods described in [[Usage]] accepts argument called `extra`. This argument can contain any of key-value by bolt specification. This argument was extended during Neo4j development period which means, content of it changed. You should keep in mind what versions you are working with when using this argument. You can read more about extra parameter on https://7687.org/ where you can look into your version and bolt message.
 
-Methods in protocol classes contains direct link to specific version and message from mentioned documentation website.
+_Methods in protocol classes contains direct link to specific version and message from mentioned documentation website._
