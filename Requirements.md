@@ -1,5 +1,4 @@
 - PHP >= 7.1  
-- PHP 8
 
 ### PHP Extensions
 
