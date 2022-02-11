@@ -4,8 +4,11 @@
 ### PHP Extensions
 
 - mbstring https://www.php.net/manual/en/book.mbstring.php
-- bcmath https://www.php.net/manual/en/book.bc.php
+
+When using Socket connection class:
 - sockets https://www.php.net/manual/en/book.sockets.php (optional)
+
+When using StreamSocket connection class with SSL:
 - openssl https://www.php.net/manual/en/book.openssl.php (optional)
 
 ### Development
