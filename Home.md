@@ -4,9 +4,6 @@ Bolt library is created as low level wrapper for TCP socket connection based on 
 
 Content:
 
-- [[Version support]]
-- [[Requirements]]
-- [[Installation]]
 - [[Usage]]
 - [[Connection]]
 - [[Extra argument]]
