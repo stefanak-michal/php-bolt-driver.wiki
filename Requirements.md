@@ -1,4 +1,4 @@
-- PHP >= 7.1  
+- PHP >= 7.4  
 
 ### PHP Extensions
 
@@ -12,4 +12,4 @@ When using StreamSocket connection class with SSL:
 
 ### Development
 
-- phpunit >= 7.5 (depends on used php version)
+- phpunit >= 9 (depends on used php version)
