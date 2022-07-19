@@ -2,7 +2,7 @@
 
 This library is created as wrapper for bolt protocol, that means the methods are created exactly as protocol methods (messages). Main Bolt class serves as Factory design patters and it returns instance of protocol class by used bolt version. Query execution and fetching response is splitted into two methods. First method `run` is for sending queries. Second method `pull` is for fetching response from last executed query on database.
 
-If you need simple class to cover basic functionality you can check it here: [gist](https://gist.github.com/stefanak-michal/dca3accb70e87cd9e1149270c354db3e)
+If you need simple class to cover basic functionality you can check it here: [neo4j-bolt-wrapper](https://packagist.org/packages/stefanak-michal/neo4j-bolt-wrapper)
 
 ### Autoload
 
