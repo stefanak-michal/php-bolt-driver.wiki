@@ -62,3 +62,9 @@ _Method arguments can vary by bolt version. More informations about methods and 
 ### Pipelining
 
 Methods run, pull, discard, begin, commit, rollback and reset have also pipeline version which is prefixed with `_` (ex. `_run()`). When you pipeline message, response from server is not consumed immediatelly. It awaits in server output buffer to be consumed. When you want to consume waiting responses you can use method `fetchPipelineResponse`.
+
+### Server state
+
+Server state is not available from server but we assume it. Library contains `\Bolt\helpers\ServerState` and you can get used instance of this class with `$bolt->serverState` (after you call `build()`) or `$protocol->serverState`. 
+
+If assumed server state is different than expected class does not throw exception. This logic is silent but you can change it and if you would like to implement own logic when assumed server state is different than expected you can assign callable into class property `$serverState->expectedServerStateMismatchCallback`.
