@@ -49,10 +49,13 @@ $rows = $protocol->pull();
 | rollback | Rollback transaction | public | | array |
 | reset | Send message to reset connection | public | | array |
 | getVersion | Get used version | public | | string |
+| fetchPipelineResponse | Get waiting responses from server | public | | string |
 | | | | | |
 | init | @see hello | | | |
 | pullAll | @see pull | | | |
 | discardAll | @see discard | | | |
+
+Methods run, pull, discard, begin, commit, rollback and reset have also pipeline version which is prefixed with `_` (ex. `_run()`). When you pipeline message, response from server is not consumed immediatelly. It awaits in server output buffer to be consumed. When you want to consume waiting responses you can use method `fetchPipelineResponse`.
 
 _Some of the methods returns empty array on success because there is no metadata response which can change in future. If method isn't successful it throws exception._
 
