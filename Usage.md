@@ -61,9 +61,7 @@ _Method arguments can vary by bolt version. More informations about methods and 
 
 ### Pipelining
 
-Methods run, pull, discard, begin, commit, rollback and reset have also pipeline version which is prefixed with `_` (ex. `_run()`). When you pipeline message, response from server is not consumed immediatelly. It awaits in server output buffer to be consumed. When you want to consume waiting responses you can use method `fetchPipelineResponse`.
-
-If pipelined message failed or it was ignored you will get MessageException or IgnoredException instances as response.
+It will be added.
 
 ### Server state
 
